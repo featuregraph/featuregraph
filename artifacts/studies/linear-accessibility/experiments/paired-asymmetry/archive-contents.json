@@ -1,0 +1,42 @@
+[
+  {
+    "path": "construction_audit.csv",
+    "bytes": 22254,
+    "crc32": "f7e4bbde"
+  },
+  {
+    "path": "features.csv",
+    "bytes": 232662,
+    "crc32": "c9181bc3"
+  },
+  {
+    "path": "feature_statistics.csv",
+    "bytes": 3432,
+    "crc32": "7487cd2d"
+  },
+  {
+    "path": "hybrid_metrics.csv",
+    "bytes": 620,
+    "crc32": "4b24e680"
+  },
+  {
+    "path": "paired_contributions.csv",
+    "bytes": 270620,
+    "crc32": "6d73cacf"
+  },
+  {
+    "path": "predictions.csv",
+    "bytes": 403202,
+    "crc32": "f76a5d8b"
+  },
+  {
+    "path": "requirements-resolved.txt",
+    "bytes": 545,
+    "crc32": "bafe016c"
+  },
+  {
+    "path": "subset_metrics.csv",
+    "bytes": 2430,
+    "crc32": "55a4e91c"
+  }
+]

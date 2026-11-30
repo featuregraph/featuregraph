@@ -1,0 +1,530 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage[letterpaper,margin=0.75in]{geometry}
+
+% Paragraph formatting
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+% Column spacing
+\setlength{\columnsep}{0.25in}
+
+\title{Beyond Feature Extraction: Analytical and Linear
+Predictive Accessibility of Physical Signal Representations}
+
+\author{Nazia Habib}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Autoencoders and other data-driven feature extraction methods can construct representations of physical signals without requiring an explicit specification of the behavior to be represented. The resulting features, while learned from the signal, do not necessarily have meanings that humans can readily interpret. An alternative approach is to incorporate prior knowledge of physical signal behavior into the representation process, using general, reusable, cross-domain behavioral constructions through which analytically meaningful features can be automatically extracted.
+
+In this paper, we investigate whether representations that incorporate prior knowledge of physical signal behavior, originally designed for human and computational agent consumption, can also support multiple downstream learning tasks without modifying the underlying behavioral construction.
+
+We use FeatureGraph, a representation framework that assumes prior knowledge of the type of physical behavior to be represented, but not the specific shape of the signal. Once a behavioral construction is selected and its parameters specified, individual instances of the behavior are automatically identified and their features extracted from the observed signal without requiring external context or domain-specific information. The resulting features have explicit analytical meanings established by the construction.
+
+FeatureGraph was originally developed to make the analytical properties of physical signals accessible to humans and computational agents [cite Cohere Labs article]. Its development was not motivated by the need to construct features for machine learning. However, preliminary experimentation revealed that the constructed representations could perform competitively with data-learned representations in downstream predictive tasks. This unexpected finding motivated the present study.
+
+Of particular interest was the performance of linear regression models operating on the constructed representations. Although the underlying relationships between physical signal samples and the properties of the signal may be nonlinear, our preliminary findings suggest that representation construction can expose information about these properties in a form that is more readily accessible to linear models.
+
+We therefore extend our investigation to the concept of linear accessibility, which concerns the recovery of information from a representation through a linear operation [cite Garg et al., 2026]. Specifically, we investigate whether the operations that make physical information analytically accessible to humans and computational agents may also increase its accessibility to linear learning models.
+
+We conduct two controlled experiments using simulated physical signals with known ground truth. The first experiment investigates the estimation of period and amplitude from modulated oscillatory signals. The second extends the investigation to system identification, examining whether the same behavioral construction can support the estimation of physical system parameters that are not explicitly measured by the construction. In both experiments, explicitly constructed and autoencoder-derived representations are evaluated using linear and nonlinear downstream regression models.
+
+The principal contributions of this study are as follows:
+
+\begin{enumerate}
+
+    \item A controlled comparison of explicitly constructed and data-learned representations of oscillatory signals, examining their predictive utility across multiple downstream learning tasks.
+
+    \item An empirical investigation of linear accessibility, examining how nonlinear representation construction informed by prior knowledge of physical behavior affects the predictive performance of linear models.
+
+    \item An investigation of representation reuse, examining whether a fixed behavioral construction can support the estimation of physical quantities beyond those explicitly measured during construction.
+
+    \item An analysis of the relationships learned by linear models through coefficient inspection, feature ablation, and controlled validation, examining how analytically meaningful features contribute to the estimation of underlying physical system parameters.
+
+\end{enumerate}
+
+\section{Representation Framework Development}
+
+The representation framework was designed to shift the work of signal analysis from a language model to a deterministic program while allowing the human user to interact naturally with the language model to retrieve analytical results. This separation allows the construction and measurement of physical signal behavior to be carried out independently of the language model.
+
+\subsection{Behavioral Constructions}
+
+FeatureGraph provides reusable constructions for two classes of physical behavior: oscillation, characterized by recurring waveforms, and accumulation, characterized by the addition of physical quantities over time. These constructions operate solely on the observed structure of the signal, without requiring knowledge of its physical meaning. The same construction logic can therefore be applied to signals across different scientific and engineering domains.
+
+Once a construction is selected and its parameters specified, individual instances of the behavior are identified and their features are automatically extracted. Each feature has an explicit analytical meaning established by the construction and does not need to be inferred after extraction. The present study is restricted to oscillatory behavior.
+
+\subsection{Oscillation Construction}
+
+The oscillation construction assumes that a waveform can be represented as a sequence of rising, falling, and inactive segments and is built as follows:
+
+\begin{enumerate}
+    \item \textbf{State identification.} Smooth the signal at a specified observational scale and identify rising, falling, and inactive segments based on differences between successive samples.
+
+    \item \textbf{Event identification.} Identify peaks and troughs from transitions between states.
+
+    \item \textbf{Cycle construction.} Define an individual oscillation as a peak-to-peak or trough-to-trough cycle. Assign a unique identifier to each cycle in the signal. The implementation used in this study constructs trough-to-trough cycles and measures period from peak to peak.
+
+    \item \textbf{Measurement extraction.} Group signal samples by cycle identifier and apply measurement operations to obtain properties such as amplitude, period, rising and falling durations, and temporal symmetry.
+\end{enumerate}
+
+The resulting representation lists individual oscillations in temporal order. Each measurement retains an explicit analytical meaning and can be traced back to the corresponding samples in the original signal.
+
+\subsection{Analytical Accessibility}
+
+The structured representations produced by FeatureGraph allow analytical results to be retrieved without requiring the consuming system to perform the underlying signal analysis. Human users can inspect the extracted measurements directly, while computational agents can retrieve information through a structured query interface.
+
+The agent layer currently allows agents to translate research questions expressed in natural language into structured queries. These queries are validated against the rules of a predefined query language and executed against a table of signal measurements. Representation construction and query execution are performed by deterministic programs outside the language model.
+
+\section{Comparative Methodology}
+
+In this section, we compare representations constructed by FeatureGraph against representations learned using eight MLP autoencoder configurations. Experiment B is subsequently extended to include the independently developed cycle-based method bycycle. We evaluate these representations on downstream prediction tasks using simulated physical signals with known ground truth. Ridge regression and random forest regression are used as linear and nonlinear downstream predictive models, respectively.
+
+Our first research question concerns predictive utility. We investigate whether representations originally designed for human and computational agent consumption can perform competitively with data-learned representations across multiple downstream learning tasks.
+
+Our second research question concerns linear accessibility. This is the question of whether incorporating prior knowledge of physical signal behavior into representation construction makes information more accessible to linear downstream models.
+
+\subsection{Representation Methods}
+
+We conduct two experiments, A and B, in which explicitly constructed representations are compared with representations learned using autoencoders.
+
+Experiment A tests whether a representation designed for analytical understanding can also be competitive for machine learning. Experiment B tests whether the representation's usefulness can extend beyond the quantities it was originally designed to measure.
+
+The same oscillation construction is used in both experiments, allowing us to investigate the predictive utility of the representation across different signal types and prediction targets.
+
+\subsubsection{Multilayer Perceptron Autoencoders}
+
+The eight multilayer perceptron (MLP) autoencoder configurations are listed below. Four input representations are used: the raw waveform, a smoothed waveform, the magnitude spectrum of the raw signal, and the magnitude spectrum of the smoothed signal. Each input representation is used to train autoencoders with four-dimensional and eight-dimensional bottlenecks.
+
+\begin{table}[htbp]
+    \centering
+    \caption{MLP autoencoder configurations.}
+    \label{tab:mlp-configurations}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabularx}{\columnwidth}{@{}lXrr@{}}
+        \toprule
+        \textbf{Config.} & \textbf{Input representation} &
+        \shortstack{\textbf{Input}\\\textbf{dim.}} &
+        \shortstack{\textbf{Rep.}\\\textbf{dim.}} \\
+        \midrule
+        AE1 & Raw waveform & 1000 & 4 \\
+        AE2 & Raw waveform & 1000 & 8 \\
+        AE3 & Smoothed waveform & 1000 & 4 \\
+        AE4 & Smoothed waveform & 1000 & 8 \\
+        AE5 & Raw magnitude spectrum & 501 & 4 \\
+        AE6 & Raw magnitude spectrum & 501 & 8 \\
+        AE7 & Smoothed magnitude spectrum & 501 & 4 \\
+        AE8 & Smoothed magnitude spectrum & 501 & 8 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+All eight configurations use an MLP architecture with five hidden layers, consisting of 64, 32, $d$, 32, and 64 neurons, where $d$ is the dimensionality of the bottleneck. The hidden layers use a hyperbolic tangent activation function. The autoencoders are trained to reconstruct their respective inputs without access to the downstream prediction targets. Each configuration is trained using five random initialization seeds.
+
+The use of raw and smoothed inputs allows us to investigate the contribution of smoothing independently of the behavioral construction. The magnitude spectrum is included as an alternative input representation in which frequency magnitudes are retained and phase information is discarded.
+
+\subsubsection{Convolutional Autoencoders}
+
+[To be completed following the convolutional autoencoder experiments. These configurations will provide a comparison with learned representations that incorporate local temporal relationships through convolutional operations.]
+
+\subsubsection{Explicitly Constructed Representations}
+
+Two representations are constructed using the FeatureGraph oscillation construction.
+\begin{table}[htbp]
+    \centering
+    \caption{Explicitly constructed representation configurations.}
+    \label{tab:fg-configurations}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabularx}{\columnwidth}{@{}lXrr@{}}
+        \toprule
+        \textbf{Config.} & \textbf{Input representation} &
+        \shortstack{\textbf{Input}\\\textbf{dim.}} &
+        \shortstack{\textbf{Rep.}\\\textbf{dim.}} \\
+        \midrule
+        FG1 & Raw waveform & 1000 & 4 \\
+        FG2 & Raw waveform & 1000 & 8 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Both representations use the same four cycle-level measurements: period, amplitude, rising duration, and temporal symmetry. Both configurations receive the raw waveform as input. Smoothing is applied internally, as part of the construction, to identify oscillations and establish their boundaries. Temporal measurements are derived from the smoothed signal, while amplitude is calculated from the original, unsmoothed signal within each constructed cycle.
+
+In FG1, each measurement is averaged across the oscillations identified within the central evaluation interval, producing a four-dimensional representation.
+
+In FG2, the same measurements are averaged separately across the first and second halves of the central evaluation interval, producing an eight-dimensional representation that preserves some temporal ordering.
+
+FG1 is evaluated in both experiments. FG2 is introduced in Experiment B to investigate whether preserving temporal relationships between measurements improves predictive utility. No additional measurements are introduced, and the underlying oscillation construction remains unchanged.
+
+\subsubsection{Baseline Representations}
+
+We evaluate four additional representations without applying autoencoder-based dimensionality reduction or oscillation construction.
+\begin{table}[htbp]
+    \centering
+    \caption{Baseline representation configurations.}
+    \label{tab:baseline-configurations}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabularx}{\columnwidth}{@{}lXr@{}}
+        \toprule
+        \textbf{Config.} & \textbf{Input representation} &
+        \shortstack{\textbf{Rep.}\\\textbf{dim.}} \\
+        \midrule
+        B1 & Raw waveform & 1000 \\
+        B2 & Smoothed waveform & 1000 \\
+        B3 & Raw magnitude spectrum & 501 \\
+        B4 & Smoothed magnitude spectrum & 501 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+These baselines allow us to investigate the contributions of smoothing, spectral transformation, and subsequent representation construction independently.
+
+\subsubsection{Common Input and Preprocessing}
+
+All representation methods receive the same 20-second signal interval sampled at 50 Hz, consisting of a central ten-second evaluation interval and five seconds of surrounding signal on either side.
+
+Smoothing is performed using a centered rolling median followed by a centered rolling mean, both with a window of 50 samples. The same smoothing operation is used for the smoothed baseline representations, smoothed autoencoder inputs, and oscillation identification in FeatureGraph.
+
+Magnitude spectra are obtained by subtracting the mean of the input waveform, applying a discrete Fourier transform, and taking the magnitude of the resulting frequency components.
+
+The four-dimensional and eight-dimensional representations allow comparisons between explicitly constructed and data-learned representations of equivalent dimensionality.
+
+\subsection{Linear and Nonlinear Downstream Regression Models}
+
+All representations are subsequently evaluated using the same downstream regression methods. We selected Ridge regression, a linear model, and random forests, a nonlinear model, to investigate how representation construction affects the accessibility of information to both learning methods.
+
+Ridge regression predicts a target quantity through a weighted sum of the input features. A regularization term penalizes large coefficients, reducing the tendency of the model to overfit. The relationship between the input features and the predicted quantity remains linear regardless of the number of input features.
+
+Random forest regression aggregates predictions from an ensemble of 200 decision trees. Ridge regression uses a regularization parameter of 1. All downstream inputs are standardized using training-set statistics, and missing constructed measurements are imputed using training-set medians. The autoencoders use a training-only global input mean and standard deviation and a maximum of 400 training iterations. The coefficient of determination ($R^2$) is the primary predictive metric; mean absolute error (MAE) is also reported where relevant.
+
+\subsection{Evaluation of Linear Accessibility}
+
+The relationship between individual signal samples and the analytical properties of a signal is not necessarily linear, but nonlinear operations applied during representation construction may expose information about these properties in a form that is more accessible to linear models.
+
+\subsubsection{A Linear Predictor Operating on a Representation}
+
+Suppose our target is the underlying amplitude of an oscillation. Without FeatureGraph, Ridge regression operates on the raw waveform:
+
+\begin{equation}
+    \hat{A}=\beta_0+\sum_{i=1}^{1000}\beta_i x_i
+\end{equation}
+
+where $x_i$ denotes the $i$th signal sample.
+
+With FeatureGraph, the operations required to identify individual oscillations and extract their measurements have already been performed during representation construction. Ridge regression therefore operates on:
+
+\begin{equation}
+    \hat{A}=\beta_0+\beta_1 P+\beta_2 A+\beta_3 D+\beta_4 S
+\end{equation}
+
+where:
+
+\begin{itemize}
+    \item $P$ is the measured mean period.
+    \item $A$ is the measured mean amplitude.
+    \item $D$ is the mean rising duration.
+    \item $S$ is the mean temporal symmetry.
+\end{itemize}
+
+The second model, because it does not have to extract those measurements from the signal, can focus on learning the relationship between the measurements and underlying physical quantities.
+
+\subsubsection{Nonlinear Representation Construction and Linear Prediction}
+
+Let the original signal be denoted by
+
+\begin{equation}
+    \mathbf{x}\in\mathbb{R}^{1000}
+\end{equation}
+
+Let $\Phi$ denote the representation construction function, such that
+
+\begin{equation}
+    \mathbf{z}=\Phi(\mathbf{x})
+\end{equation}
+
+The downstream linear prediction is given by
+
+\begin{equation}
+    \hat{y}=\mathbf{w}^{T}\mathbf{z}+b
+\end{equation}
+
+Substituting the representation construction into the prediction function gives
+
+\begin{equation}
+    \hat{y}=\mathbf{w}^{T}\Phi(\mathbf{x})+b
+\end{equation}
+
+Although the prediction is linear with respect to the constructed representation $\mathbf{z}$, it is not necessarily linear with respect to the original signal $\mathbf{x}$.
+
+
+\section{Experiment A: Estimation of Oscillation Measurements}
+
+\subsection{Signal Generation and Evaluation Design}
+
+The first experiment investigates whether a compact analytical representation supports estimation of the quantities it is designed to measure. We generate a modulated oscillatory signal at 50 Hz with time-varying period and amplitude, a slowly varying baseline, and additive Gaussian noise. The generating functions are
+\begin{align}
+P(t)&=4+\sin(2\pi t/170+\phi_1)\nonumber\\
+&\quad+0.3\sin(2\pi t/41+\phi_2),\\
+A(t)&=1+0.45\sin(2\pi t/97+1+\phi_3)\nonumber\\
+&\quad+0.15\sin(2\pi t/23+\phi_4),\\
+b(t)&=0.35\sin(2\pi t/130+0.5+\phi_5).
+\end{align}
+The discrete phase is obtained by cumulatively summing $2\pi/(50P(t))$. The signal is $x(t)=A(t)\sin(\theta(t))+b(t)+\epsilon(t)$, where $\epsilon(t)$ is independent Gaussian noise with standard deviation 0.22. Modulation phases and noise vary by recording; the initial development recording uses zero phase offsets.
+
+Ten 600-second recordings (seeds 0--9) are used for training, and ten independently generated recordings (seeds 100--109) are held out. Each recording provides 59 nonoverlapping central ten-second intervals with five seconds of context on either side, yielding 590 examples in each split. Ground-truth peaks are obtained from crossings of $\pi/2$ modulo $2\pi$ in the generating phase. The targets are the mean true peak-to-peak period, assigned to the later peak, and the mean generating amplitude at peaks in the central interval.
+
+\subsection{Predictive Results}
+
+Table~\ref{tab:results_a} presents pooled held-out $R^2$. The autoencoder entries are means over five initialization seeds. FG1 obtains $R^2$ values of 0.960 and 0.955 for period and amplitude with Ridge regression. The corresponding random forest scores are 0.972 and 0.949. In contrast, Ridge regression on the raw waveform obtains negative $R^2$ for both targets. The smoothed magnitude spectrum substantially improves linear prediction, indicating that the improvement is not unique to the oscillation construction. Nevertheless, FG1 provides the strongest linear predictions among the evaluated representations for both targets, using only four measurements.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Experiment A: pooled held-out $R^2$ for period and amplitude. AE scores are five-seed means.}
+\label{tab:results_a}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Ridge} & \multicolumn{2}{c}{RF} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Rep. & $P$ & $A$ & $P$ & $A$ \\
+\midrule
+FG1 & 0.960 & 0.955 & 0.972 & 0.949 \\
+B1 & -1.304 & -1.293 & 0.806 & 0.672 \\
+B2 & -0.130 & -0.069 & 0.838 & 0.736 \\
+B3 & 0.235 & 0.193 & 0.961 & 0.901 \\
+B4 & 0.861 & 0.874 & 0.969 & 0.922 \\
+AE1 & -0.028 & -0.010 & 0.684 & 0.023 \\
+AE2 & -0.062 & -0.030 & 0.725 & 0.243 \\
+AE3 & -0.034 & -0.009 & 0.578 & 0.077 \\
+AE4 & -0.056 & -0.018 & 0.744 & 0.466 \\
+AE5 & 0.635 & 0.624 & 0.924 & 0.788 \\
+AE6 & 0.767 & 0.794 & 0.951 & 0.844 \\
+AE7 & 0.700 & 0.379 & 0.935 & 0.728 \\
+AE8 & 0.791 & 0.857 & 0.957 & 0.929 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The direct measurements also provide an indication of the distinction between measurement and prediction. All 590 held-out intervals have complete FG1 representations. Before regression, the mean absolute errors of the period and amplitude measurements are 0.080 seconds and 0.434 signal units, respectively. Mean signed errors are $-0.055$ seconds and $+0.434$ signal units. The positive amplitude bias is consistent with the use of raw within-cycle extrema in the presence of noise, rather than the clean generating amplitude. Consequently, the regression is not merely reproducing an exact measurement: it learns a calibration between constructed quantities and the generating targets.
+
+These results establish predictive utility for this simulation and the evaluated training procedure, not superiority over all learned representations. Six of the 40 MLP training runs reached the iteration limit. Furthermore, the period and amplitude targets correspond directly to measurements already represented by FG1. Experiment B therefore investigates a quantity not explicitly measured by the construction.
+
+\section{Experiment B: Estimation of System Parameters}
+
+\subsection{Signal Generation and Evaluation Design}
+
+The second experiment uses the underdamped oscillator signal
+\begin{equation}
+x(t)=A_0e^{-\zeta\omega_nt}\cos(\omega_dt+\phi)+b+\epsilon(t),
+\end{equation}
+where $\omega_n=2\pi f_n$ and $\omega_d=\omega_n\sqrt{1-\zeta^2}$. The prediction targets are the damping ratio $\zeta$ and the natural frequency $f_n$. Each 20-second recording is generated independently, with parameters sampled uniformly from the ranges in Table~\ref{tab:bparams}. Noise is independent Gaussian noise with a recording-specific standard deviation.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Experiment B generating parameter ranges.}
+\label{tab:bparams}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Range \\
+\midrule
+Damping ratio $\zeta$ & 0.005--0.04 \\
+Natural frequency $f_n$ & 0.20--0.35 Hz \\
+Initial amplitude $A_0$ & 1--2 \\
+Phase $\phi$ & $0$--$2\pi$ \\
+Baseline $b$ & $-0.3$--0.3 \\
+Noise standard deviation & 0.025--0.075 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The original development experiment uses 600 training recordings (seeds 10000--10599) and 200 validation recordings (seeds 20000--20199). The oscillation identification parameters are unchanged from Experiment A. FG2 retains the means of the same four measurements in each half of the central interval. Neither FG1 nor FG2 explicitly calculates damping. Natural frequency is also not explicitly calculated, although it is closely related to measured period in the weakly damped regime studied here.
+
+\subsection{Initial Predictive Results}
+
+Table~\ref{tab:results_b} reports the original development-validation results. The eight-dimensional FG2 representation improves Ridge damping prediction from 0.293 to 0.505 relative to FG1, while natural frequency prediction remains approximately unchanged. The raw waveform performs better with random forest regression than with Ridge for both targets; for FG2, Ridge outperforms random forest for damping. The smoothed magnitude spectrum also provides useful linear access to both quantities. An equation-aware nonlinear least-squares reference obtains $R^2$ of approximately 0.999 for damping and 1.000 for natural frequency. It is not a comparable model-free representation because it explicitly uses the generating equation.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Experiment B: original development-validation $R^2$. AE scores are five-seed means.}
+\label{tab:results_b}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Ridge} & \multicolumn{2}{c}{RF} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Rep. & $\zeta$ & $f_n$ & $\zeta$ & $f_n$ \\
+\midrule
+FG1 & 0.293 & 0.980 & 0.195 & 0.999 \\
+FG2 & 0.505 & 0.981 & 0.345 & 0.999 \\
+B1 & -0.347 & -0.427 & 0.468 & 0.920 \\
+B2 & -0.025 & 0.030 & 0.425 & 0.922 \\
+B3 & -1.944 & 0.791 & 0.190 & 0.993 \\
+B4 & 0.323 & 0.935 & 0.407 & 0.996 \\
+AE1 & -0.025 & 0.003 & 0.200 & 0.923 \\
+AE2 & -0.033 & 0.020 & 0.251 & 0.920 \\
+AE3 & -0.032 & 0.001 & 0.018 & 0.927 \\
+AE4 & -0.034 & -0.001 & 0.238 & 0.911 \\
+AE5 & 0.166 & 0.882 & 0.196 & 0.984 \\
+AE6 & 0.225 & 0.912 & 0.169 & 0.995 \\
+AE7 & 0.138 & 0.790 & 0.233 & 0.990 \\
+AE8 & 0.262 & 0.870 & 0.269 & 0.994 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Temporal Information and Coefficient Analysis}
+
+The improvement from FG1 to FG2 suggests that temporal ordering contributes to damping estimation. For the ideal envelope, two amplitude observations $a_1,a_2$ separated by $\Delta t$ satisfy
+\begin{equation}
+\zeta=\frac{\log(a_1/a_2)}{\omega_n\Delta t}.
+\end{equation}
+The constructed features are interval-averaged cycle measurements rather than exact instantaneous envelope values. Thus this equation motivates examination of the learned relationships but is not the regression model itself.
+
+The standardized Ridge coefficients of the first and second amplitude measurements in FG2 are $+0.01823$ and $-0.02519$, respectively. These opposing signs are consistent with the direction of the relationship between amplitude decay and damping. In a feature ablation, retaining both amplitudes gives $R^2=0.390$, compared with 0.176 for the first amplitude alone, 0.386 for the second alone, and 0.016 when both amplitudes are removed. The similarity of the two-amplitude and second-amplitude results motivates further investigation of whether the model uses relative decay or absolute amplitude.
+
+A paired diagnostic varies damping while matching the measured second-interval amplitude by adjusting the initial amplitude. Frequency, phase, baseline, and noise are held fixed within each pair. Of 200 attempted pairs, 198 were constructed successfully. Both the full and two-amplitude predictors correctly order damping for all 198 pairs, whereas the second-amplitude-only predictor cannot distinguish the matched values. This diagnostic supports the use of temporal amplitude information; it is not evidence that the model has recovered the exact governing equation.
+
+\subsection{Comparison with an Independent Cycle Construction}
+
+To investigate whether the observed predictive accessibility depends on FeatureGraph, we repeat the cycle-based comparison using bycycle (version 1.2.0; Cole and Voytek, 2019 [citation to be inserted]). Bycycle identifies cycle extrema using a specified frequency band. We fix the band at 0.15--0.45 Hz and the extrema-localization filter duration at eight seconds; its separate band-amplitude filter uses two cycles. No burst screening is applied. The four retained measurements are trough-to-trough period, half the native voltage excursion, rising duration, and symmetry transformed to $1-|2s-1|$, where $s$ denotes native rise-decay symmetry. These measurements are aggregated using the same one- and two-interval policies as FG1 and FG2. The measurement definitions are comparable but not identical.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Independent cycle construction comparison on the original 200 validation recordings. Ridge and RF scores are for damping.}
+\label{tab:bycycle_b}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Representation & Ridge & RF & Coverage \\
+\midrule
+FG1 & 0.293 & 0.195 & 100\% \\
+FG2 & 0.505 & 0.345 & 95\% \\
+bycycle 4D & 0.330 & 0.222 & 100\% \\
+bycycle 8D & 0.822 & 0.443 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bycycle obtains substantially higher damping prediction performance than the original FG2 (Table~\ref{tab:bycycle_b}). However, when both methods are refitted and evaluated on their common complete cases, the difference narrows: Ridge $R^2$ is 0.803 for FG2 and 0.830 for bycycle on 190 validation recordings. Because both training and evaluation subsets change in this comparison, it does not isolate the effect of missing measurements. We therefore investigate those recordings directly.
+
+\subsection{Measurement Availability and Retention}
+
+The original FeatureGraph aggregation discards complete cycles if their peak-to-peak period is undefined. Inspection of the ten incomplete FG2 validation representations reveals that this policy discards available amplitude and other measurements from cycles without a preceding peak. A complete behavior may therefore be represented incompletely even when measurements relevant to the prediction task are available.
+
+The original fitted Ridge model obtains $R^2=0.797$ on the 190 complete recordings without refitting. The ten incomplete recordings account for approximately 61\% of the total squared damping prediction error. Retaining all structurally complete cycles and allowing missingness at the individual measurement level increases two-amplitude coverage from 190 to 200 validation recordings, while complete eight-dimensional coverage remains 190 of 200. After refitting on the original training recordings, damping $R^2$ increases from 0.505 to 0.797; the original fitted model alone reaches 0.778 when supplied with the revised measurements. The two-amplitude model improves from 0.390 to 0.735. Bycycle's corresponding full and amplitude-only scores are 0.822 and 0.762. This revised retention policy is used in the subsequent transfer experiments. These observations are development-set diagnostics, not independent confirmation.
+
+\section{Generalization Across Waveform Morphologies and Frequency Ranges}
+
+\subsection{Evaluation Design}
+
+We next investigate whether learned relationships persist when the signal morphology or frequency distribution changes. Models are trained on the original 600 sinusoidal recordings and evaluated without further fitting on seven conditions, each comprising 200 recordings with seeds 40000--40199. The nuisance parameter draws and noise are paired across conditions. The original cosine carrier is replaced by a symmetric triangular, asymmetric triangular, or flattened carrier with unit extrema. The asymmetric triangle has a nominal rise fraction of 0.35 and fall fraction of 0.65; the flattened carrier is $\tanh(2\cos\theta)/\tanh(2)$. The exponential envelope is retained. These non-sinusoidal carriers are synthetic perturbations, not exact solutions of the linear oscillator equation; their targets are nominal generating parameters.
+
+The reference and morphology-shift conditions use the original nominal frequency range of 0.20--0.35 Hz. Additional sinusoidal conditions use 0.12--0.19 Hz and 0.36--0.55 Hz, and a triangular condition uses the latter range. Changing frequency also changes the decay rate through the generating parameterization. FeatureGraph's smoothing window and bycycle's frequency band remain fixed. Training-only imputation, scaling, and regression procedures are unchanged.
+
+\subsection{Damping and Natural Frequency Prediction}
+\begin{table}[htbp]
+\centering\small
+\caption{Transfer $R^2$ for damping ($\zeta$) and natural frequency ($f_n$) using eight-dimensional cycle representations and Ridge.}
+\label{tab:transfer}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Damping} & \multicolumn{2}{c}{Frequency} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Condition & FG & BC & FG & BC \\
+\midrule
+Sinusoidal & 0.784 & 0.796 & 0.978 & 0.971 \\
+Triangular & 0.746 & 0.770 & 0.979 & 0.977 \\
+Asymmetric & 0.057 & 0.757 & 0.895 & 0.975 \\
+Flattened & 0.776 & 0.797 & 0.976 & 0.941 \\
+Slow sinusoidal & -2.797 & -4.350 & -5.538 & -3.955 \\
+Fast sinusoidal & 0.769 & 0.768 & -0.947 & -1.001 \\
+Fast triangular & 0.752 & 0.742 & -0.943 & -0.989 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:transfer} shows that both cycle representations maintain substantial damping prediction performance across triangular and flattened morphologies and the faster frequency conditions. The best five-seed mean MLP autoencoder damping scores are 0.278 on the reference condition, 0.135 on the triangular condition, 0.217 on the flattened condition, and negative on both fast conditions. These are descriptive best-configuration values per condition rather than a single selected model. The comparison is limited to the evaluated MLP training budget. Seven of the 40 runs reach the iteration limit in this experiment.
+
+The faster-frequency conditions also reveal a difference between damping and natural frequency prediction. Both cycle representations retain damping performance, but natural frequency $R^2$ becomes negative. A linear model of measured period can only approximate the reciprocal relationship between period and frequency over a restricted domain. This is a plausible contributor to the extrapolation failure, although it does not isolate all sources of error. On fast sinusoidal recordings, the amplitude-only damping scores fall to 0.170 and 0.175 for FeatureGraph and bycycle, respectively, while the full representations retain scores near 0.77. Temporal measurements therefore provide complementary predictive information in this condition.
+
+Both eight-dimensional representations fail on the slow sinusoidal condition. Complete measurement coverage falls to 20\% for FeatureGraph and 40.5\% for bycycle. The central interval contains relatively few cycles, so both aggregation intervals frequently cannot be populated. The result cannot be attributed exclusively to the frequency-band specification or to any individual construction operation.
+
+\subsection{Asymmetric Waveform Failure}
+
+The most substantial difference between the constructions occurs for the asymmetric carrier: FeatureGraph obtains damping $R^2=0.057$, compared with 0.757 for bycycle. The respective amplitude-only scores are 0.659 and 0.689, motivating an investigation of the remaining temporal measurements. FeatureGraph's mean symmetry changes from approximately 0.993 to 0.864, whereas bycycle's first-interval mean changes from 0.955 to 0.714. Bycycle's absolute symmetry shift is larger, so greater measurement invariance does not explain its stronger predictive generalization.
+
+The training standard deviations of the two FeatureGraph symmetry measurements are 0.00538 and 0.00608, compared with 0.03067 and 0.03525 for bycycle. The corresponding mean shifts in standardized units are approximately $-24.1$ and $-21.1$ for FeatureGraph, and $-7.8$ and $-6.4$ for bycycle. The original-unit coefficients for FeatureGraph are $-0.05121$ and $-0.02102$, whereas bycycle's are $-0.00545$ and $+0.00184$. Thus both the magnitude and sign of the coefficients affect the net prediction shift.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Ridge damping $R^2$ on asymmetric carriers after refitting feature subsets on the original sinusoidal training data.}
+\label{tab:asym_ablation}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Representation & FG & bycycle \\
+\midrule
+All eight measurements & 0.057 & 0.757 \\
+Without symmetry & 0.740 & 0.781 \\
+Amplitude and period & 0.770 & 0.785 \\
+Amplitude and rise & 0.707 & 0.607 \\
+Amplitude only & 0.659 & 0.689 \\
+Amplitude and symmetry & 0.140 & 0.689 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:asym_ablation} shows that amplitude and period together give similar predictive performance across the two constructions. Removing symmetry substantially improves FeatureGraph's performance, without materially reducing its reference-condition score. These subset comparisons are post-hoc diagnostics, not independently selected representations. We next investigate why the symmetry measurements differ in their statistical properties.
+
+\subsection{Separation of Behavior Identification and Measurement}
+
+The initial generalization experiment revealed a discrepancy between two independently constructed cycle-level representations. For asymmetric waveforms, the eight-dimensional FeatureGraph representation yielded a damping prediction $R^2$ of 0.057, compared with 0.757 for bycycle. A paired analysis, in which the target and nuisance parameter draws were held fixed while the carrier morphology changed, identified temporal symmetry as the dominant contributor to the change in the fitted FeatureGraph prediction. For a standardized affine predictor, the contribution of measurement $j$ to a paired prediction difference is
+\begin{equation}
+\Delta\hat y_j=\frac{w_j}{\sigma_j}(z_j^{\mathrm{asym}}-z_j^{\mathrm{sin}}),
+\end{equation}
+where $w_j$ and $\sigma_j$ denote the fitted standardized coefficient and training standard deviation, respectively. The two symmetry measurements contributed a mean prediction shift of 0.00933 for FeatureGraph and 0.00089 for bycycle. Substituting the paired sinusoidal symmetry values into the asymmetric representations, without refitting, increased FeatureGraph's $R^2$ to 0.750. This substitution is a numerical diagnostic rather than a physically realizable intervention.
+
+To investigate the measurement itself, noiseless triangular carriers with known rising and falling durations were constructed. For a four-second period and nominal symmetry of 0.70, the original construction produced a mean symmetry of 0.850 using the 50-sample smoothing window, compared with 0.703 without smoothing. The measured symmetry also varied with period at fixed nominal symmetry. Thus the original measurement characterized the smoothed signal rather than necessarily preserving the temporal characteristics of the generating carrier.
+
+An alternative measurement policy retained the original smoothed-state cycle identification and localized each identified extremum on the original waveform within a constrained neighborhood. The search radius was 25 samples, clipped by midpoints between neighboring anchors. Rising duration and symmetry were recomputed from the refined extrema; original amplitude, peak-to-peak period, cycle membership, and aggregation intervals were retained. Undefined measurements were handled independently. For the same noiseless four-second carrier, the refined mean symmetry was 0.703. Across the tested triangular carriers at the 50-sample setting, the cycle-level symmetry mean absolute error decreased from 0.249 to 0.004 in the absence of noise and from 0.250 to 0.067 at additive Gaussian noise standard deviation 0.15. These errors describe detected cycles and do not independently establish detection recall.
+
+The revised representation was evaluated using the original sinusoidal training recordings. On the exploratory asymmetric evaluation recordings, damping prediction $R^2$ increased from 0.057 to 0.735. The measurement policy and regression procedure were then fixed and evaluated on new simulation seeds (50000--50199), with 200 recordings per condition. Table~\ref{tab:refinement_confirmation} reports the resulting damping prediction performance. The improvement on asymmetric waveforms was reproduced, while the low-frequency condition remained problematic. The amplitude-and-period subset also remained competitive, indicating that improving the accuracy of a measurement does not necessarily establish its relevance to a particular prediction task.
+
+\begin{table}[htbp]
+\centering
+\caption{Fresh-seed evaluation of damping prediction using Ridge regression. Original and refined representations contain eight measurements; the amplitude-and-period subset contains four.}
+\label{tab:refinement_confirmation}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Condition & Original & Refined & A/P \\
+\hline
+Sinusoidal & 0.767 & 0.776 & 0.764 \\
+Triangular & 0.757 & 0.759 & 0.755 \\
+Asymmetric & 0.022 & 0.734 & 0.776 \\
+Flattened & 0.780 & 0.788 & 0.780 \\
+Fast sinusoidal & 0.805 & 0.806 & 0.804 \\
+Fast triangular & 0.772 & 0.785 & 0.777 \\
+Slow sinusoidal & -2.819 & -2.950 & -2.184 \\
+\hline
+\end{tabular}
+\end{table}
+
+These results motivate distinguishing behavior identification from behavior measurement. The observational scale used to identify an oscillation need not determine the signal on which its temporal measurements are performed. The refinement does not establish general predictive invariance, nor does it resolve insufficient measurement availability at longer periods. The non-sinusoidal carriers are synthetic perturbations with nominal generating parameters rather than exact solutions of the linear damped harmonic oscillator equation. The fresh-seed experiment confirms the observed effect within the same simulation family; independent physical-signal validation remains necessary. The initial refinement experiments used a local reconstruction of the construction. The subsequently integrated implementation in \texttt{featuregraph-core} passed cycle-level equivalence and archived-score regression tests before merging (commit \texttt{23fc68dc}).
+
+
+\end{document}

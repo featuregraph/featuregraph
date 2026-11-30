@@ -1,0 +1,82 @@
+[
+  {
+    "path": "noise_retraining/audit.csv",
+    "bytes": 57644,
+    "crc32": "8e430ab8"
+  },
+  {
+    "path": "noise_retraining/coefficients.csv",
+    "bytes": 9387,
+    "crc32": "1fc81691"
+  },
+  {
+    "path": "noise_retraining/config.json",
+    "bytes": 8977,
+    "crc32": "a57d76db"
+  },
+  {
+    "path": "noise_retraining/contributions.csv",
+    "bytes": 5200,
+    "crc32": "028dffed"
+  },
+  {
+    "path": "noise_retraining/correlations.csv",
+    "bytes": 1706,
+    "crc32": "b907e224"
+  },
+  {
+    "path": "noise_retraining/features.csv",
+    "bytes": 672996,
+    "crc32": "bb9e718f"
+  },
+  {
+    "path": "noise_retraining/log.txt",
+    "bytes": 3304,
+    "crc32": "d9cf183c"
+  },
+  {
+    "path": "noise_retraining/metrics.csv",
+    "bytes": 7209,
+    "crc32": "27877f00"
+  },
+  {
+    "path": "noise_retraining/predictions.csv",
+    "bytes": 1154798,
+    "crc32": "78a348ef"
+  },
+  {
+    "path": "noise_retraining/run.py",
+    "bytes": 5239,
+    "crc32": "83101817"
+  },
+  {
+    "path": "noise_retraining/verification.csv",
+    "bytes": 82,
+    "crc32": "78ef06ea"
+  },
+  {
+    "path": "refinement_transfer.py",
+    "bytes": 6449,
+    "crc32": "5b0465ad"
+  },
+  {
+    "path": "retention_analysis.py",
+    "bytes": 6560,
+    "crc32": "88bc3ac9"
+  },
+  {
+    "path": "symmetry_refinement.py",
+    "bytes": 4609,
+    "crc32": "82df03ef"
+  },
+  {
+    "path": "symmetry_validation.py",
+    "bytes": 2033,
+    "crc32": "df5ac2ba"
+  },
+  {
+    "path": "refinement_transfer_features.csv",
+    "bytes": 495019,
+    "crc32": "4c24ff24"
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "path": "refinement_confirmation/README.md",
+    "bytes": 423,
+    "crc32": "e68e661b"
+  },
+  {
+    "path": "refinement_confirmation/PROTOCOL.md",
+    "bytes": 1675,
+    "crc32": "2cca029e"
+  },
+  {
+    "path": "refinement_confirmation/manuscript_section.tex",
+    "bytes": 4987,
+    "crc32": "56b3e082"
+  },
+  {
+    "path": "refinement_confirmation/predictions.csv",
+    "bytes": 752437,
+    "crc32": "0a2969b7"
+  },
+  {
+    "path": "refinement_confirmation/requirements.txt",
+    "bytes": 61,
+    "crc32": "135c51eb"
+  },
+  {
+    "path": "refinement_confirmation/refinement_transfer.py",
+    "bytes": 6449,
+    "crc32": "5b0465ad"
+  },
+  {
+    "path": "refinement_confirmation/symmetry_refinement.py",
+    "bytes": 4609,
+    "crc32": "82df03ef"
+  },
+  {
+    "path": "refinement_confirmation/confirm.py",
+    "bytes": 1753,
+    "crc32": "44f894c4"
+  },
+  {
+    "path": "refinement_confirmation/audit.csv",
+    "bytes": 47041,
+    "crc32": "27eaca9e"
+  },
+  {
+    "path": "refinement_confirmation/metrics.csv",
+    "bytes": 4699,
+    "crc32": "fd675860"
+  },
+  {
+    "path": "refinement_confirmation/retention_analysis.py",
+    "bytes": 6560,
+    "crc32": "88bc3ac9"
+  }
+]

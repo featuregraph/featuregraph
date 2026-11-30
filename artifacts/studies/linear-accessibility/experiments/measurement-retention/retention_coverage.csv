@@ -1,0 +1,5 @@
+dim,policy,train_complete,validation_complete,train_amplitude_complete,validation_amplitude_complete,validation_missing_period_cells
+4,original,600,200,600,200,0
+4,retain,600,200,600,200,0
+8,original,592,190,592,190,10
+8,retain,592,190,600,200,10

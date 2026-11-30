@@ -1,0 +1,37 @@
+[
+  {
+    "path": "acf_diagnostic/acf_records.csv",
+    "bytes": 68067,
+    "crc32": "d9ed5b86"
+  },
+  {
+    "path": "acf_diagnostic/run.py",
+    "bytes": 6597,
+    "crc32": "10ed4d07"
+  },
+  {
+    "path": "acf_diagnostic/config.json",
+    "bytes": 392,
+    "crc32": "6b3dd1d4"
+  },
+  {
+    "path": "acf_diagnostic/log.txt",
+    "bytes": 6571,
+    "crc32": "46d6167d"
+  },
+  {
+    "path": "acf_diagnostic/symmetry_summary.csv",
+    "bytes": 5101,
+    "crc32": "c523b2f5"
+  },
+  {
+    "path": "acf_diagnostic/symmetry_records.csv",
+    "bytes": 520400,
+    "crc32": "18070849"
+  },
+  {
+    "path": "acf_diagnostic/acf_summary.csv",
+    "bytes": 971,
+    "crc32": "8674b797"
+  }
+]

@@ -1,0 +1,94 @@
+\subsection{Effects of Damping and Noise on Temporal Measurements}
+\label{sec:noise-mechanism}
+
+For an ideal damped sinusoid, the extrema satisfy
+\begin{equation}
+\tan(\omega_d t+\phi)=-\frac{\zeta\omega_n}{\omega_d}.
+\end{equation}
+Successive extrema are separated by $\pi/\omega_d$, so the continuous-time extrema-based temporal symmetry is unity independently of damping. The negative fitted coefficients for measured symmetry therefore motivated an investigation of the observation and measurement processes rather than an assumption of an intrinsic physical relationship.
+
+We generated 20-second recordings at 50 Hz using eight damping ratios (0, 0.005, 0.01, 0.02, 0.03, 0.04, 0.06, and 0.08), six natural frequencies (0.15, 0.20, 0.275, 0.35, 0.45, and 0.55 Hz), eight equally spaced initial phases, and an initial amplitude of 1.5. Three noise conditions were evaluated: no noise, additive Gaussian noise with constant standard deviation 0.05, and Gaussian noise with standard deviation $0.05\exp(-\zeta\omega_n t)$. The latter preserves the ratio of noise standard deviation to the amplitude envelope. Noise draws were paired by phase across damping and frequency conditions. The resulting 1152 recordings were evaluated using the original fixed 50-sample window, an oracle quarter-period window, and quarter- and half-period windows based on autocorrelation estimates. The central evaluation interval remained ten seconds.
+
+The autocorrelation estimator was obtained from the \texttt{state-detection} implementation (source blob \texttt{8bccad69}). It selects the earliest interior positive autocorrelation peak whose height reaches 80\% of the highest candidate peak. Its existing confidence criterion additionally requires a peak correlation of at least 0.6. For diagnostic purposes, candidate windows were evaluated even when this confidence criterion was not met; such candidates were not counted as accepted proposals. No autocorrelation-based window selection was used in the preceding regression benchmarks.
+
+The mean normalized autocorrelation peak in the noiseless condition decreased from 0.816 at zero damping to 0.594 at $\zeta=0.08$, while the signed mean period estimation error changed from $-0.58\%$ to $-1.37\%$. At $\zeta=0.08$, only 28 of 48 noiseless recordings and 3 of 48 recordings with constant absolute noise met the confidence criterion, despite all having interior positive peaks. All recordings in the tested grid through $\zeta=0.04$ met the criterion. Peak height therefore cannot be interpreted independently of the signal's amplitude decay and the finite observation interval.
+
+Table~\ref{tab:noise-symmetry} reports the mean recording-level symmetry using the fixed identification window. In the absence of noise, measured symmetry remained close to unity across damping ratios. With constant absolute noise, increasing damping reduced measured symmetry, particularly for refined extrema. With constant relative noise, the mean symmetry was approximately stable. The original symmetry measurements obtained using the adaptive windows exhibited the same qualitative pattern. These results support a measurement-level mechanism in which the decreasing amplitude increases noise relative to the signal and affects temporal measurements. They do not establish that this mechanism alone determines the fitted regression coefficients.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Mean measured symmetry using the fixed 50-sample identification window, at zero and highest tested damping.}
+\label{tab:noise-symmetry}
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{Original} & \multicolumn{2}{c}{Refined}\\
+Noise & $0$ & $0.08$ & $0$ & $0.08$\\
+\midrule
+None & .9955 & .9958 & .9955 & .9958\\
+Absolute & .9932 & .9574 & .9621 & .8964\\
+Relative & .9932 & .9937 & .9621 & .9609\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dependence of Learned Relationships on the Noise Model}
+
+To examine the effect of the noise model on the learned relationship, we regenerated the original 600 sinusoidal training recordings using constant absolute and constant relative noise, preserving the parameter draws and Gaussian noise realizations. In the relative-noise condition, each original noise realization was multiplied by the exponential amplitude envelope factor. Original and refined eight-dimensional FeatureGraph representations were fitted using the fixed 50-sample window and the same training-only imputation, standardization and Ridge regularization as before. Additional models used the symmetry measurements alone, excluded symmetry, or retained only amplitude and period. Evaluation used 200 fresh seeds (60000--60199) in each of four paired conditions, formed by crossing sinusoidal and asymmetric carrier morphologies with the two noise models.
+
+For the original representation, training with relative noise reduced the marginal correlation of the second symmetry measurement with damping from $-0.176$ to $0.008$. The corresponding refined measurement changed from $-0.167$ to $-0.011$. On fresh sinusoidal recordings with matching training and evaluation noise, the symmetry-only models yielded $R^2$ values of 0.013 and 0.036 for the original and refined representations under absolute noise, and $-0.011$ and $-0.007$ under relative noise, respectively. Nevertheless, the full models retained nonzero symmetry coefficients, which reversed sign under relative-noise training.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Damping prediction $R^2$ under noise and morphology shifts. A and R denote absolute and relative noise, respectively. Each pair of columns corresponds to the training noise model.}
+\label{tab:noise-transfer}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+& & \multicolumn{2}{c}{Original} & \multicolumn{2}{c}{Refined} & \multicolumn{2}{c}{Amp./period}\\
+Carrier & Noise & A & R & A & R & A & R\\
+\midrule
+Sin. & A & .811 & .775 & .815 & .774 & .811 & .785\\
+Sin. & R & .829 & .843 & .833 & .839 & .831 & .839\\
+Asym. & A & .244 & -2.010 & .781 & .504 & .799 & .779\\
+Asym. & R & .112 & -1.661 & .776 & .633 & .825 & .832\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:noise-transfer}, removing the marginal association through a change in the training noise model did not improve generalization of the full representations to asymmetric waveforms. The original amplitude-and-period subset, in contrast, yielded $R^2$ values between 0.779 and 0.839 across all eight training and evaluation combinations. These subset comparisons are motivated by the preceding exploratory analyses and do not establish universal sufficiency of amplitude and period.
+
+\subsection{Covariance Contributions to Fitted Coefficients}
+
+To investigate the reversal in the fitted coefficients, we analyzed the same median-imputed, standardized training matrices and centered targets used by the full Ridge models. We computed marginal and ordinary linear partial correlations (residualizing each symmetry measurement and the target against the other seven measurements). We also reconstructed the fitted Ridge coefficients from their normal equations and verified agreement with the archived coefficients to within $10^{-12}$.
+
+For a nonconstant standardized column $X_j$ in a training matrix with $n$ rows, the normal equations yield the exact decomposition
+\begin{equation}
+ w_j=\frac{X_j^T y}{n+\alpha}
+ -\frac{\sum_{k\ne j} X_j^T X_k w_k}{n+\alpha}.
+ \label{eq:ridge-covariance}
+\end{equation}
+The first term is the coefficient obtained by fitting that standardized feature alone with the same regularization, whereas the second accounts for its covariance with the other fitted features. This is an algebraic decomposition of a jointly fitted model, not a causal attribution.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Marginal and partial correlations of symmetry with damping in the imputed training data.}
+\label{tab:partial-symmetry}
+\begin{tabular}{llrr}
+\toprule
+Measurement & Noise & Marginal & Partial\\
+\midrule
+Original $S_1$ & Absolute & -.062 & -.067\\
+Original $S_1$ & Relative & .025 & .060\\
+Original $S_2$ & Absolute & -.176 & -.026\\
+Original $S_2$ & Relative & .008 & .077\\
+Refined $S_1$ & Absolute & -.077 & -.038\\
+Refined $S_1$ & Relative & .028 & .085\\
+Refined $S_2$ & Absolute & -.167 & -.012\\
+Refined $S_2$ & Relative & -.011 & .061\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the original second symmetry measurement, the standardized coefficient under absolute noise was $-0.000128$, comprising a marginal term of $-0.001771$ and a covariance adjustment of $+0.001643$. Under relative noise, the corresponding terms were $+0.000084$ and $+0.000238$, giving a coefficient of $+0.000322$. The largest individual covariance terms arose from the two amplitude measurements, which have opposing fitted coefficients. The same decomposition reproduced all four symmetry coefficients under both noise models. The partial correlations (Table~\ref{tab:partial-symmetry}) were consistent with their fitted signs, although ordinary partial correlation is not equivalent to a regularized regression coefficient.
+
+Thus, near-zero marginal correlation did not imply negligible influence in the joint predictive model. The results distinguish the analytical definition of a measurement, its response to observation noise, its marginal statistical association with a target, and its contribution to a multivariate predictor. The covariance analysis characterizes the fitted models but does not establish the underlying physical or measurement-error source of every covariance. All noise investigations are restricted to the simulated observation conditions used here.

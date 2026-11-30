@@ -1,0 +1,47 @@
+[
+  {
+    "path": "config.json",
+    "bytes": 9136,
+    "crc32": "ff01dfce"
+  },
+  {
+    "path": "coverage.csv",
+    "bytes": 98,
+    "crc32": "ffeaffda"
+  },
+  {
+    "path": "cycle_counts.csv",
+    "bytes": 1617,
+    "crc32": "76c7927a"
+  },
+  {
+    "path": "latent_diagnostics.csv",
+    "bytes": 2484,
+    "crc32": "47ba34bc"
+  },
+  {
+    "path": "loss_curves.csv",
+    "bytes": 534236,
+    "crc32": "a01976ec"
+  },
+  {
+    "path": "metrics.csv",
+    "bytes": 21177,
+    "crc32": "cfc6088b"
+  },
+  {
+    "path": "physics_fit_status.csv",
+    "bytes": 2222,
+    "crc32": "3658e882"
+  },
+  {
+    "path": "predictions.csv",
+    "bytes": 3503435,
+    "crc32": "e6abde45"
+  },
+  {
+    "path": "requirements-resolved.txt",
+    "bytes": 576,
+    "crc32": "895a3f8e"
+  }
+]
