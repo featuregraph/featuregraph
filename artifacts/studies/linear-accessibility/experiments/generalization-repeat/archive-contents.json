@@ -1,0 +1,42 @@
+[
+  {
+    "path": "autoencoder_diagnostics.csv",
+    "bytes": 15730,
+    "crc32": "3a51a0d5"
+  },
+  {
+    "path": "config.json",
+    "bytes": 9746,
+    "crc32": "074a9307"
+  },
+  {
+    "path": "coefficients.csv",
+    "bytes": 356903,
+    "crc32": "8adf6c2b"
+  },
+  {
+    "path": "construction_audit.csv",
+    "bytes": 49054,
+    "crc32": "6494f28c"
+  },
+  {
+    "path": "coverage.csv",
+    "bytes": 17057,
+    "crc32": "80217fdd"
+  },
+  {
+    "path": "metrics.csv",
+    "bytes": 179248,
+    "crc32": "45cf5c34"
+  },
+  {
+    "path": "predictions.csv",
+    "bytes": 30535070,
+    "crc32": "b379dcad"
+  },
+  {
+    "path": "requirements-resolved.txt",
+    "bytes": 607,
+    "crc32": "752d6770"
+  }
+]

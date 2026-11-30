@@ -1,0 +1,37 @@
+[
+  {
+    "path": "covariance_diagnostic/coefficient_terms.csv",
+    "bytes": 5824,
+    "crc32": "a6d9ff4b"
+  },
+  {
+    "path": "covariance_diagnostic/feature_correlations.csv",
+    "bytes": 14417,
+    "crc32": "fd8b683b"
+  },
+  {
+    "path": "covariance_diagnostic/ridge_block.csv",
+    "bytes": 975,
+    "crc32": "1bc6d78d"
+  },
+  {
+    "path": "covariance_diagnostic/summary.csv",
+    "bytes": 1573,
+    "crc32": "f20d4e06"
+  },
+  {
+    "path": "covariance_diagnostic/run.py",
+    "bytes": 2711,
+    "crc32": "17b10bbd"
+  },
+  {
+    "path": "noise_retraining/features.csv",
+    "bytes": 672996,
+    "crc32": "bb9e718f"
+  },
+  {
+    "path": "noise_retraining/coefficients.csv",
+    "bytes": 9387,
+    "crc32": "1fc81691"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "path": "relative_noise_diagnostic/acf_records.csv",
+    "bytes": 111095,
+    "crc32": "59b4b6bd"
+  },
+  {
+    "path": "relative_noise_diagnostic/run.py",
+    "bytes": 6910,
+    "crc32": "c352baf8"
+  },
+  {
+    "path": "relative_noise_diagnostic/config.json",
+    "bytes": 531,
+    "crc32": "1cba60e5"
+  },
+  {
+    "path": "relative_noise_diagnostic/log.txt",
+    "bytes": 10523,
+    "crc32": "c749144b"
+  },
+  {
+    "path": "relative_noise_diagnostic/symmetry_summary.csv",
+    "bytes": 7918,
+    "crc32": "04ec82a6"
+  },
+  {
+    "path": "relative_noise_diagnostic/symmetry_records.csv",
+    "bytes": 821880,
+    "crc32": "1bb93f7c"
+  },
+  {
+    "path": "relative_noise_diagnostic/acf_summary.csv",
+    "bytes": 1503,
+    "crc32": "7feb6b75"
+  }
+]

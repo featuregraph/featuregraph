@@ -1,0 +1,9 @@
+dim,model,target,max_abs_diff
+4,Ridge,damping_ratio,9.71445146547012e-17
+4,Ridge,natural_frequency_hz,8.326672684688674e-17
+4,RandomForestRegressor,damping_ratio,0.00021977374287728002
+4,RandomForestRegressor,natural_frequency_hz,0.00012649022974547952
+8,Ridge,damping_ratio,9.71445146547012e-17
+8,Ridge,natural_frequency_hz,8.326672684688674e-17
+8,RandomForestRegressor,damping_ratio,0.0005218845313640884
+8,RandomForestRegressor,natural_frequency_hz,0.00016374112377914862

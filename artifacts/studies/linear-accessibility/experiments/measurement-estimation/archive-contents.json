@@ -1,0 +1,237 @@
+[
+  {
+    "path": "config.json",
+    "bytes": 482,
+    "crc32": "b4a57a0e"
+  },
+  {
+    "path": "direct.csv",
+    "bytes": 43122,
+    "crc32": "4f34538c"
+  },
+  {
+    "path": "latent_diagnostics.csv",
+    "bytes": 3100,
+    "crc32": "43a9eecd"
+  },
+  {
+    "path": "metrics.csv",
+    "bytes": 213162,
+    "crc32": "155cef1f"
+  },
+  {
+    "path": "peaks.csv",
+    "bytes": 20114,
+    "crc32": "80961896"
+  },
+  {
+    "path": "predictions.csv",
+    "bytes": 5725265,
+    "crc32": "368bc049"
+  },
+  {
+    "path": "raw_AE_4_0_correlations.csv",
+    "bytes": 183,
+    "crc32": "a6fcb144"
+  },
+  {
+    "path": "raw_AE_4_1_correlations.csv",
+    "bytes": 185,
+    "crc32": "0e89e6f0"
+  },
+  {
+    "path": "raw_AE_4_2_correlations.csv",
+    "bytes": 185,
+    "crc32": "fa30054c"
+  },
+  {
+    "path": "raw_AE_4_3_correlations.csv",
+    "bytes": 188,
+    "crc32": "b8bf412a"
+  },
+  {
+    "path": "raw_AE_4_4_correlations.csv",
+    "bytes": 183,
+    "crc32": "fce3d1db"
+  },
+  {
+    "path": "raw_AE_8_0_correlations.csv",
+    "bytes": 355,
+    "crc32": "640907cb"
+  },
+  {
+    "path": "raw_AE_8_1_correlations.csv",
+    "bytes": 345,
+    "crc32": "26f26047"
+  },
+  {
+    "path": "raw_AE_8_2_correlations.csv",
+    "bytes": 348,
+    "crc32": "7cd5d16b"
+  },
+  {
+    "path": "raw_AE_8_3_correlations.csv",
+    "bytes": 352,
+    "crc32": "1402606f"
+  },
+  {
+    "path": "raw_AE_8_4_correlations.csv",
+    "bytes": 348,
+    "crc32": "0093b731"
+  },
+  {
+    "path": "requirements-resolved.txt",
+    "bytes": 576,
+    "crc32": "a72033b6"
+  },
+  {
+    "path": "smoothed_AE_4_0_correlations.csv",
+    "bytes": 189,
+    "crc32": "23246b11"
+  },
+  {
+    "path": "smoothed_AE_4_1_correlations.csv",
+    "bytes": 185,
+    "crc32": "b51270f9"
+  },
+  {
+    "path": "smoothed_AE_4_2_correlations.csv",
+    "bytes": 188,
+    "crc32": "5ff88005"
+  },
+  {
+    "path": "smoothed_AE_4_3_correlations.csv",
+    "bytes": 187,
+    "crc32": "6e58c689"
+  },
+  {
+    "path": "smoothed_AE_4_4_correlations.csv",
+    "bytes": 188,
+    "crc32": "3346ad55"
+  },
+  {
+    "path": "smoothed_AE_8_0_correlations.csv",
+    "bytes": 352,
+    "crc32": "84402e35"
+  },
+  {
+    "path": "smoothed_AE_8_1_correlations.csv",
+    "bytes": 347,
+    "crc32": "ead865e6"
+  },
+  {
+    "path": "smoothed_AE_8_2_correlations.csv",
+    "bytes": 344,
+    "crc32": "52ca79e3"
+  },
+  {
+    "path": "smoothed_AE_8_3_correlations.csv",
+    "bytes": 350,
+    "crc32": "48f45f81"
+  },
+  {
+    "path": "smoothed_AE_8_4_correlations.csv",
+    "bytes": 348,
+    "crc32": "3b3952df"
+  },
+  {
+    "path": "smoothed_spectrum_AE_4_0_correlations.csv",
+    "bytes": 177,
+    "crc32": "51fb36b2"
+  },
+  {
+    "path": "smoothed_spectrum_AE_4_1_correlations.csv",
+    "bytes": 178,
+    "crc32": "b5c17a29"
+  },
+  {
+    "path": "smoothed_spectrum_AE_4_2_correlations.csv",
+    "bytes": 176,
+    "crc32": "baff69d4"
+  },
+  {
+    "path": "smoothed_spectrum_AE_4_3_correlations.csv",
+    "bytes": 181,
+    "crc32": "c304626d"
+  },
+  {
+    "path": "smoothed_spectrum_AE_4_4_correlations.csv",
+    "bytes": 174,
+    "crc32": "6cc4e9f5"
+  },
+  {
+    "path": "smoothed_spectrum_AE_8_0_correlations.csv",
+    "bytes": 338,
+    "crc32": "34e920bb"
+  },
+  {
+    "path": "smoothed_spectrum_AE_8_1_correlations.csv",
+    "bytes": 338,
+    "crc32": "c975c19c"
+  },
+  {
+    "path": "smoothed_spectrum_AE_8_2_correlations.csv",
+    "bytes": 334,
+    "crc32": "fc975aab"
+  },
+  {
+    "path": "smoothed_spectrum_AE_8_3_correlations.csv",
+    "bytes": 331,
+    "crc32": "473d24ca"
+  },
+  {
+    "path": "smoothed_spectrum_AE_8_4_correlations.csv",
+    "bytes": 335,
+    "crc32": "1633f7f3"
+  },
+  {
+    "path": "spectrum_AE_4_0_correlations.csv",
+    "bytes": 179,
+    "crc32": "30d0d8e2"
+  },
+  {
+    "path": "spectrum_AE_4_1_correlations.csv",
+    "bytes": 175,
+    "crc32": "484aeeb2"
+  },
+  {
+    "path": "spectrum_AE_4_2_correlations.csv",
+    "bytes": 177,
+    "crc32": "7b800a41"
+  },
+  {
+    "path": "spectrum_AE_4_4_correlations.csv",
+    "bytes": 175,
+    "crc32": "05c69560"
+  },
+  {
+    "path": "spectrum_AE_4_3_correlations.csv",
+    "bytes": 176,
+    "crc32": "4227c717"
+  },
+  {
+    "path": "spectrum_AE_8_0_correlations.csv",
+    "bytes": 334,
+    "crc32": "4bfa635c"
+  },
+  {
+    "path": "spectrum_AE_8_1_correlations.csv",
+    "bytes": 335,
+    "crc32": "22ed604b"
+  },
+  {
+    "path": "spectrum_AE_8_2_correlations.csv",
+    "bytes": 336,
+    "crc32": "36d9dae0"
+  },
+  {
+    "path": "spectrum_AE_8_3_correlations.csv",
+    "bytes": 335,
+    "crc32": "e3307794"
+  },
+  {
+    "path": "spectrum_AE_8_4_correlations.csv",
+    "bytes": 338,
+    "crc32": "5cab0d68"
+  }
+]

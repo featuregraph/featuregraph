@@ -1,0 +1,15 @@
+condition,target,max_abs_diff
+sinusoid_in_range,damping_ratio,1.231653667943533e-16
+sinusoid_in_range,natural_frequency_hz,8.604228440844963e-16
+triangle_in_range,damping_ratio,1.1449174941446927e-16
+triangle_in_range,natural_frequency_hz,9.992007221626409e-16
+asymmetric_in_range,damping_ratio,9.020562075079397e-17
+asymmetric_in_range,natural_frequency_hz,3.608224830031759e-15
+flattened_in_range,damping_ratio,1.1796119636642288e-16
+flattened_in_range,natural_frequency_hz,1.27675647831893e-15
+sinusoid_slow,damping_ratio,1.457167719820518e-16
+sinusoid_slow,natural_frequency_hz,2.4730217873525362e-14
+sinusoid_fast,damping_ratio,1.1449174941446927e-16
+sinusoid_fast,natural_frequency_hz,3.3306690738754696e-16
+triangle_fast,damping_ratio,1.1796119636642288e-16
+triangle_fast,natural_frequency_hz,3.885780586188048e-16

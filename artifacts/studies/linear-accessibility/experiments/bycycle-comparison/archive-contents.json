@@ -1,0 +1,37 @@
+[
+  {
+    "path": "coefficients.csv",
+    "bytes": 17571,
+    "crc32": "339426c6"
+  },
+  {
+    "path": "config.json",
+    "bytes": 9146,
+    "crc32": "36f3eb14"
+  },
+  {
+    "path": "coverage.csv",
+    "bytes": 163,
+    "crc32": "3a592c90"
+  },
+  {
+    "path": "cycle_counts.csv",
+    "bytes": 13841,
+    "crc32": "ce800ba0"
+  },
+  {
+    "path": "metrics.csv",
+    "bytes": 5475,
+    "crc32": "32db0687"
+  },
+  {
+    "path": "predictions.csv",
+    "bytes": 894528,
+    "crc32": "58d40594"
+  },
+  {
+    "path": "requirements-resolved.txt",
+    "bytes": 607,
+    "crc32": "dee249bf"
+  }
+]
