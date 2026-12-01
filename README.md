@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22947447.svg)](https://doi.org/10.5281/zenodo.22947447)
 
-A Python library for constructing explicit behavioral objects (physical events such as breaths, heartbeats, downhole tool pulses, or reactor pressure waves) from time-series signals, using deterministic
+A Python library for extracting explicit behavioral constructions (physical events such as breaths, heartbeats, downhole tool pulses, or reactor pressure waves) from time-series signals, using deterministic
 rise/fall state detection. The same code runs on any signal; the choices
 that matter, such as the smoothing window, are parameters you declare.
 
