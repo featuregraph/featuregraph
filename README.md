@@ -126,3 +126,25 @@ https://doi.org/10.5281/zenodo.22947447
 
 MIT. See [LICENSE](https://github.com/featuregraph/featuregraph-core/blob/main/LICENSE).
 Datasets are covered by their own licenses and citation requirements.
+
+
+## Threshold accumulation
+
+```python
+from featuregraph_core.behaviors.accumulation import AccumulationConfig
+cfg = AccumulationConfig("reactor_pressure", threshold=2690, max_gap=1,
+                         min_len=3, min_peak=5, min_shape_len=10)
+samples, objects = cfg.build(frame, group="run_id", sample="sample")
+```
+
+Use a unique run ID per split, fault and simulation. The TEP example uses
+kPa and three-minute samples. Strictly positive excess contributes to
+`total_auc`. Multiply by three for a rectangular sum in kPa·min. One
+interior gap sample joins adjacent stretches with zero contribution.
+Duration counts above-threshold samples. Half and centroid times are
+sample offsets from the start. Noise, edge censoring and shape validity
+are separate flags. Retain all candidates for inspection. The TEP
+workspace counts only uncensored candidates that pass the noise filter.
+
+This module is adapted from FeatureGraph state-detection under
+[Apache-2.0](LICENSE-Accumulation.txt).
